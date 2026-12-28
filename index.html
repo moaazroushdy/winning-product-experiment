@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JetBlast Mini — منفاخ الهواء التيربو المحمول</title>
+<meta name="description" content="منفاخ هواء تيربو محمول قابل للشحن ينظف العربية والكيبورد والأجهزة في ثوانٍ.">
+<style>
+:root{
+  --ink:#17130e; --ink2:#4a4238; --cream:#f7f1e6; --cream2:#efe4d2; --card:#fffdf8;
+  --orange:#f26419; --orange2:#ff8a3d; --dark:#14100c; --line:#e4d8c4; --green:#1d7a4f;
+  --radius:20px; --shadow:0 18px 45px rgba(60,35,5,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* announcement */
+.announce{background:var(--dark);color:#ffd9bd;text-align:center;padding:9px 14px;font-size:.92rem;font-weight:600}
+.announce b{color:var(--orange2)}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(247,241,230,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;padding-top:13px;padding-bottom:13px;gap:14px}
+.logo{flex-shrink:0;font-size:1.45rem;font-weight:900;letter-spacing:-.5px}
+.logo span{color:var(--orange)}
+.logo small{display:block;font-size:.68rem;font-weight:700;color:var(--ink2);letter-spacing:2px}
+nav{display:flex;gap:24px;font-weight:600;font-size:.95rem}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--orange)}
+.hbtns{display:flex;gap:10px;align-items:center}
+.langbtn{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:7px 16px;font-weight:800}
+.cartbtn{position:relative;background:var(--dark);color:#fff;border:none;border-radius:999px;padding:9px 18px;font-weight:800}
+.cartcount{position:absolute;top:-7px;inset-inline-end:-7px;background:var(--orange);color:#fff;border-radius:50%;width:22px;height:22px;font-size:.78rem;display:grid;place-items:center}
+/* hero */
+.hero{padding:52px 0 30px;background:radial-gradient(900px 480px at 85% -10%,#ffe3c7,transparent),radial-gradient(700px 420px at 5% 0%,#f3e2c8,transparent)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;font-size:.85rem;color:var(--orange)}
+h1{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.18;font-weight:900;margin:16px 0 12px}
+h1 .hl{color:var(--orange)}
+.sub{font-size:1.13rem;color:var(--ink2);max-width:34em}
+.stars{color:#f5a623;font-size:1.05rem;margin:14px 0 4px}
+.stars span{color:var(--ink2);font-size:.9rem;font-weight:600}
+.price-row{display:flex;align-items:baseline;gap:12px;margin:10px 0 4px}
+.price{font-size:2.2rem;font-weight:900}
+.was{color:#9a8c76;text-decoration:line-through;font-size:1.15rem;font-weight:700}
+.save{background:var(--green);color:#fff;border-radius:8px;padding:2px 10px;font-weight:800;font-size:.85rem}
+.bundles{display:grid;gap:11px;margin:20px 0}
+.bundle{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 18px;text-align:start;width:100%;transition:.15s}
+.bundle:hover{border-color:var(--orange2)}
+.bundle.sel{border-color:var(--orange);background:#fff6ec;box-shadow:0 8px 24px rgba(242,100,25,.16)}
+.bundle .bt{font-weight:900;font-size:1.05rem}
+.bundle .bd{color:var(--ink2);font-size:.88rem}
+.bundle .bp{font-weight:900;font-size:1.25rem;white-space:nowrap}
+.bundle .bp small{display:block;color:var(--green);font-size:.78rem;font-weight:800}
+.pop{background:var(--orange);color:#fff;font-size:.72rem;font-weight:900;border-radius:999px;padding:2px 10px;margin-inline-start:8px;vertical-align:middle}
+.cta{display:block;width:100%;background:linear-gradient(135deg,var(--orange),#d94e06);color:#fff;border:none;border-radius:16px;padding:17px;font-size:1.2rem;font-weight:900;box-shadow:0 14px 30px rgba(242,100,25,.35);transition:.15s}
+.cta:hover{transform:translateY(-2px)}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:.9rem;font-weight:700;color:var(--ink2)}
+.hero-img{border-radius:28px;box-shadow:var(--shadow);aspect-ratio:1;object-fit:cover;width:100%}
+.hero-fig{position:relative}
+.chip{position:absolute;background:rgba(20,16,12,.88);color:#fff;border-radius:14px;padding:10px 16px;font-weight:800;font-size:.92rem}
+.chip small{display:block;color:#ffc79b;font-weight:600;font-size:.78rem}
+.chip.c1{bottom:22px;inset-inline-start:22px}
+.chip.c2{top:22px;inset-inline-end:22px}
+/* sections */
+section{padding:56px 0}
+h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:900;text-align:center;line-height:1.3}
+.lead{text-align:center;color:var(--ink2);max-width:42em;margin:10px auto 34px;font-size:1.05rem}
+.bene-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.bene{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;text-align:center}
+.bene .ic{font-size:2rem;margin-bottom:8px}
+.bene h3{font-size:1.05rem;margin-bottom:6px}
+.bene p{color:var(--ink2);font-size:.92rem}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.demo{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
+.demo img{width:100%;height:560px;object-fit:cover}
+.demo figcaption{position:absolute;inset-inline:0;bottom:0;padding:44px 24px 20px;background:linear-gradient(transparent,rgba(12,8,4,.88));color:#fff}
+.demo figcaption h3{font-size:1.4rem}
+.demo figcaption p{color:#f3e2cd;font-size:.96rem}
+.specs{background:var(--dark);color:#f5ecdd;border-radius:34px;padding:48px 40px}
+.specs h2{color:#fff}
+.spec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.spec{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;text-align:center}
+.spec .v{font-size:1.7rem;font-weight:900;color:var(--orange2)}
+.spec .k{color:#d8c9ae;font-size:.92rem;font-weight:600}
+.note{text-align:center;color:#b7a888;font-size:.85rem;margin-top:20px}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.rev .stars{margin:0 0 8px}
+.rev p{color:var(--ink2)}
+.rev .who{margin-top:14px;font-weight:900}
+.rev .who small{display:block;color:#9a8c76;font-weight:600}
+.demo-tag{display:inline-block;background:#fff3d6;color:#8a5a00;border:1px dashed #d9a93c;border-radius:999px;padding:3px 14px;font-weight:800;font-size:.85rem}
+.faq{max-width:780px;margin:0 auto;display:grid;gap:11px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px 20px}
+.faq summary{font-weight:900;cursor:pointer;font-size:1.02rem}
+.faq details p{color:var(--ink2);margin-top:9px}
+.final{background:linear-gradient(135deg,#2a1a0c,#14100c);color:#fff;border-radius:34px;padding:52px 34px;text-align:center}
+.final h2{color:#fff}
+.final p{color:#e8d7bd;margin:12px auto 26px;max-width:36em}
+.final .cta{max-width:430px;margin:0 auto}
+footer{padding:38px 0 110px;text-align:center;color:var(--ink2);font-size:.92rem}
+footer .logo{margin-bottom:8px}
+/* sticky ATC */
+.sticky{position:fixed;bottom:0;inset-inline:0;z-index:60;background:rgba(255,253,248,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:11px 16px;display:none;align-items:center;gap:14px}
+.sticky .sp{font-weight:900;font-size:1.2rem;white-space:nowrap}
+.sticky .sp small{display:block;color:var(--ink2);font-size:.75rem;font-weight:700}
+.sticky .cta{padding:14px;font-size:1.05rem}
+/* drawer + modal */
+.overlay{position:fixed;inset:0;background:rgba(15,10,5,.55);z-index:80;opacity:0;pointer-events:none;transition:.2s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(420px,92vw);background:var(--card);z-index:90;transform:translateX(-110%);transition:.28s;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+html[dir="ltr"] .drawer{transform:translateX(110%)}
+.drawer.open{transform:translateX(0)!important}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid var(--line)}
+.dhead h3{font-size:1.25rem}
+.xbtn{background:var(--cream2);border:none;border-radius:50%;width:36px;height:36px;font-size:1.05rem;font-weight:900}
+.ditems{flex:1;overflow:auto;padding:18px 20px;display:grid;gap:14px;align-content:start}
+.ditem{display:flex;gap:13px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;align-items:center}
+.ditem img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.ditem .dt{font-weight:900}
+.ditem .dp{color:var(--ink2);font-size:.9rem}
+.qty{display:flex;align-items:center;gap:9px;margin-inline-start:auto}
+.qty button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-weight:900;font-size:1rem}
+.empty{text-align:center;color:var(--ink2);padding:40px 0;font-weight:700}
+.dfoot{padding:20px;border-top:1px solid var(--line);background:#fff}
+.trow{display:flex;justify-content:space-between;font-weight:700;color:var(--ink2);margin-bottom:6px}
+.trow.total{font-size:1.25rem;color:var(--ink);font-weight:900}
+.modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:18px}
+.modal.open{display:grid}
+.mcard{background:var(--card);border-radius:24px;max-width:480px;width:100%;padding:30px;box-shadow:var(--shadow);max-height:92vh;overflow:auto;position:relative;z-index:101}
+.mcard h3{font-size:1.45rem;margin-bottom:4px}
+.mocktag{background:#fff3d6;border:1.5px dashed #d9a93c;color:#8a5a00;border-radius:12px;padding:10px 14px;font-weight:900;text-align:center;margin:14px 0}
+.mcard label{display:block;font-weight:800;font-size:.92rem;margin:13px 0 5px}
+.mcard input{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:1rem;background:#fff}
+.success{text-align:center;padding:16px 0}
+.success .big{font-size:3.4rem}
+@media(max-width:900px){
+  nav{display:none}
+  .logo{font-size:1rem;white-space:nowrap}
+  .logo small{display:none}
+  .cartbtn{padding:7px 11px;font-size:.9rem;white-space:nowrap}
+  .langbtn{padding:5px 10px;font-size:.9rem}
+  .hbar{gap:7px;flex-wrap:nowrap}
+  .hbtns{gap:7px}
+  .hero-grid,.demo-grid{grid-template-columns:1fr}
+  .bene-grid{grid-template-columns:1fr 1fr}
+  .spec-grid{grid-template-columns:1fr 1fr}
+  .rev-grid{grid-template-columns:1fr}
+  .demo img{height:460px}
+  .sticky{display:flex}
+  .hero{padding-top:30px}
+  section{padding:40px 0}
+  .specs{padding:36px 22px}
+}
+</style>
+</head>
+<body>
+
+<div class="announce" data-i18n="announce">🚚 شحن سريع + <b>خصم الباقات لحد 25%</b> — عرض تجريبي للتجربة فقط</div>
+
+<header>
+  <div class="wrap hbar">
+    <div class="logo">Jet<span>Blast</span> Mini<small data-i18n="tagline">TURBO AIR DUSTER</small></div>
+    <nav>
+      <a href="#benefits" data-i18n="nav1">المميزات</a>
+      <a href="#demo" data-i18n="nav2">شوفه بيشتغل</a>
+      <a href="#specs" data-i18n="nav3">المواصفات</a>
+      <a href="#faq" data-i18n="nav4">الأسئلة</a>
+    </nav>
+    <div class="hbtns">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">EN</button>
+      <button class="cartbtn" onclick="openCart()"><span data-i18n="cart">السلة</span> 🛒<span class="cartcount" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge" data-i18n="badge">💨 فئة 130,000 RPM — قوة تيربو في إيدك</span>
+      <h1 data-i18n="h1">تراب سنة كاملة…<br>بيطير في <span class="hl">10 ثواني</span></h1>
+      <p class="sub" data-i18n="sub">منفاخ هواء تيربو محمول قابل للشحن بيطلّع التراب المحبوس من فتحات تكييف العربية، وبين زراير الكيبورد، ومن كل مكان المكنسة ما بتوصلهوش. بدون علب هوا بتخلص وتترمي.</p>
+      <div class="stars">★★★★★ <span data-i18n="rating">4.8 — آراء تجريبية للعرض</span></div>
+      <div class="price-row">
+        <span class="price" id="heroPrice">$69.99</span>
+        <span class="was" id="heroWas">$79.98</span>
+        <span class="save" id="heroSave">وفّر 12%</span>
+      </div>
+      <div class="bundles" id="bundles"></div>
+      <button class="cta" onclick="addToCart()" data-i18n="atc">أضف للسلة 🛒</button>
+      <div class="trust">
+        <span data-i18n="t1">🔋 شحن USB-C</span>
+        <span data-i18n="t2">↩️ استرجاع سهل*</span>
+        <span data-i18n="t3">💵 دفع عند الاستلام في مصر*</span>
+      </div>
+    </div>
+    <figure class="hero-fig">
+      <img class="hero-img" src="assets/product-hero.webp" alt="JetBlast Mini turbo air duster">
+      <div class="chip c2">130,000 RPM<small data-i18n="chip1">محرك تيربو</small></div>
+      <div class="chip c1" data-i18n="chip2">3 سرعات + LED<small>للأماكن الضيقة والضلمة</small></div>
+    </figure>
+  </div>
+</div>
+
+<section id="benefits">
+  <div class="wrap">
+    <h2 data-i18n="beneH">ليه الناس بتبدّل علبة الهواء بيه؟</h2>
+    <p class="lead" data-i18n="beneLead">علبة الهواء المضغوط بتخلص في أسابيع وتترمي. ده بيتشحن وبيعيش معاك — وقوته ثابتة من أول نفخة لآخر نفخة.</p>
+    <div class="bene-grid">
+      <div class="bene"><div class="ic">🌪️</div><h3 data-i18n="b1t">قوة تيربو حقيقية</h3><p data-i18n="b1p">محرك فئة 130,000 RPM بيطيّر التراب المحبوس من أضيق الأماكن.</p></div>
+      <div class="bene"><div class="ic">🔋</div><h3 data-i18n="b2t">بيتشحن USB-C</h3><p data-i18n="b2p">بطارية قابلة للشحن — مفيش علب بتخلص ولا مصاريف متكررة.</p></div>
+      <div class="bene"><div class="ic">🎒</div><h3 data-i18n="b3t">صغير وخفيف</h3><p data-i18n="b3p">بيعيش في درج العربية أو على المكتب، جاهز في أي لحظة.</p></div>
+      <div class="bene"><div class="ic">🔦</div><h3 data-i18n="b4t">إضاءة LED + فوهات</h3><p data-i18n="b4p">فوهة ضيقة وواسعة وفرشاة وإضاءة للأماكن الضلمة.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" style="padding-top:6px">
+  <div class="wrap">
+    <h2 data-i18n="demoH">شوف التراب وهو بيطير 👀</h2>
+    <p class="lead" data-i18n="demoLead">الإثبات قبل الكلام: نفخة واحدة على أكتر مكانين بيجمعوا تراب في حياتك.</p>
+    <div class="demo-grid">
+      <figure class="demo">
+        <img src="assets/demo-car.webp" alt="تنظيف فتحات تكييف العربية">
+        <figcaption><h3 data-i18n="d1t">🚗 فتحات تكييف العربية</h3><p data-i18n="d1p">التراب اللي عمره ما طلع بالمسح… بيطلع بنفخة واحدة قدام عينك.</p></figcaption>
+      </figure>
+      <figure class="demo">
+        <img src="assets/demo-keyboard.webp" alt="تنظيف الكيبورد">
+        <figcaption><h3 data-i18n="d2t">⌨️ تحت زراير الكيبورد</h3><p data-i18n="d2p">كيبوردك شكله نضيف؟ استنى تشوف اللي مستخبي تحته.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="specs" style="padding-top:6px">
+  <div class="wrap">
+    <div class="specs">
+      <h2 data-i18n="specH">المواصفات المستهدفة</h2>
+      <div class="spec-grid">
+        <div class="spec"><div class="v">130,000</div><div class="k" data-i18n="s1">RPM سرعة المحرك (فئة)</div></div>
+        <div class="spec"><div class="v">3 + Turbo</div><div class="k" data-i18n="s2">سرعات تشغيل</div></div>
+        <div class="spec"><div class="v">USB-C</div><div class="k" data-i18n="s3">شحن سريع</div></div>
+        <div class="spec"><div class="v">3</div><div class="k" data-i18n="s4">فوهات + فرشاة</div></div>
+        <div class="spec"><div class="v">LED</div><div class="k" data-i18n="s5">إضاءة مدمجة</div></div>
+        <div class="spec"><div class="v" data-i18n="s6v">جيب</div><div class="k" data-i18n="s6">حجم محمول خفيف</div></div>
+      </div>
+      <p class="note" data-i18n="specNote">* مواصفات مستهدفة لفئة المنتج — تُؤكَّد بالقياس من عيّنة فعلية قبل أي بيع حقيقي.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:6px">
+  <div class="wrap">
+    <h2 data-i18n="revH">آراء العملاء</h2>
+    <p class="lead"><span class="demo-tag" data-i18n="revTag">⚠️ آراء تجريبية للعرض — ليست آراء عملاء حقيقيين</span></p>
+    <div class="rev-grid">
+      <div class="rev"><div class="stars">★★★★★</div><p data-i18n="r1">«فتحات التكييف طلع منها تراب ما كنتش متخيله. العربية بقت ريحتها أنضف.»</p><div class="who"><span data-i18n="r1w">عميل تجريبي 1</span><small data-i18n="r1s">زاوية العربية — للعرض فقط</small></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p data-i18n="r2">«نفخة واحدة على الكيبورد وطلع اللي تحت الزراير كله. ممتع بشكل غريب.»</p><div class="who"><span data-i18n="r2w">عميل تجريبي 2</span><small data-i18n="r2s">زاوية المكتب — للعرض فقط</small></div></div>
+      <div class="rev"><div class="stars">★★★★☆</div><p data-i18n="r3">«كنت بشتري علب هوا كل شهر. ده اتشحن وخلاص، مصروف واتقفل.»</p><div class="who"><span data-i18n="r3w">عميل تجريبي 3</span><small data-i18n="r3s">زاوية التوفير — للعرض فقط</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:6px">
+  <div class="wrap">
+    <h2 data-i18n="faqH">أسئلة شائعة</h2>
+    <p class="lead"></p>
+    <div class="faq">
+      <details><summary data-i18n="q1">بيشتغل على إيه بالظبط؟</summary><p data-i18n="a1">فتحات تكييف وتابلوه العربية، الكيبورد، مراوح اللابتوب والكمبيوتر، السماعات، وأي مكان ضيق بيجمع تراب والمكنسة ما بتوصلهوش.</p></details>
+      <details><summary data-i18n="q2">بيتشحن إزاي وبيقعد قد إيه؟</summary><p data-i18n="a2">شحن USB-C وبطارية قابلة للشحن. مدة التشغيل الدقيقة تُؤكَّد من قياس العيّنة قبل البيع الفعلي.</p></details>
+      <details><summary data-i18n="q3">هو أقوى من علبة الهواء المضغوط؟</summary><p data-i18n="a3">علبة الهواء ضغطها بيضعف وبتخلص. المنفاخ قوته ثابتة وبيتشحن، فتكلفته على المدى الطويل أقل بكتير.</p></details>
+      <details><summary data-i18n="q4">في دفع عند الاستلام في مصر؟</summary><p data-i18n="a4">في خطة الإطلاق: نعم، بسعر اختبار تقديري 1,499 جنيه للقطعة. الصفحة الحالية نموذج تجريبي والدفع فيها تجريبي فقط.</p></details>
+      <details><summary data-i18n="q5">إيه اللي بييجي في العلبة؟</summary><p data-i18n="a5">الجهاز + فوهة ضيقة + فوهة واسعة + فرشاة + كابل USB-C + دليل استخدام.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:6px">
+  <div class="wrap">
+    <div class="final">
+      <h2 data-i18n="finalH">التراب مش هيطلع لوحده 💨</h2>
+      <p data-i18n="finalP">قطعة للعربية وقطعة للمكتب — باقة القطعتين هي الاختيار الأذكى والأوفر.</p>
+      <button class="cta" onclick="selectBundle(1);addToCart()" data-i18n="finalCta">اطلب باقة القطعتين — $69.99</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">Jet<span>Blast</span> Mini</div>
+    <p data-i18n="foot1">صفحة تجريبية ضمن تجربة بحث منتج فائز — ليست متجرًا حقيقيًا، ولا يتم أي خصم أو شحن.</p>
+    <p data-i18n="foot2">* الشحن والاسترجاع والدفع عند الاستلام بنود خطة إطلاق، تُفعَّل فقط عند قرار بيع فعلي.</p>
+  </div>
+</footer>
+
+<div class="sticky">
+  <div class="sp"><span id="stickyPrice">$69.99</span><small id="stickyName">باقة القطعتين</small></div>
+  <button class="cta" onclick="addToCart()" data-i18n="atc2">أضف للسلة 🛒</button>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<aside class="drawer" id="drawer" aria-label="cart">
+  <div class="dhead"><h3 data-i18n="yourCart">سلتك 🛒</h3><button class="xbtn" onclick="closeAll()">✕</button></div>
+  <div class="ditems" id="ditems"></div>
+  <div class="dfoot">
+    <div class="trow"><span data-i18n="ship">الشحن</span><span data-i18n="shipFree">مجاني (تجريبي)</span></div>
+    <div class="trow total"><span data-i18n="total">الإجمالي</span><span id="cartTotal">$0.00</span></div>
+    <button class="cta" style="margin-top:12px" onclick="openCheckout()" data-i18n="checkout">إتمام الطلب</button>
+  </div>
+</aside>
+
+<div class="modal" id="checkoutModal">
+  <div class="mcard" id="checkoutCard">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 data-i18n="coH">إتمام الطلب</h3><button class="xbtn" onclick="closeAll()">✕</button>
+    </div>
+    <div class="mocktag" data-i18n="mock">🧪 دفع تجريبي — لا يتم خصم أي مبلغ</div>
+    <form id="coForm" onsubmit="return submitOrder(event)">
+      <label data-i18n="fName">الاسم الكامل</label>
+      <input required id="fName" autocomplete="name">
+      <label data-i18n="fPhone">رقم الموبايل</label>
+      <input required id="fPhone" inputmode="tel" autocomplete="tel">
+      <label data-i18n="fAddr">العنوان</label>
+      <input required id="fAddr" autocomplete="street-address">
+      <label data-i18n="fCard">رقم البطاقة (تجريبي)</label>
+      <input id="fCard" placeholder="4242 4242 4242 4242" inputmode="numeric">
+      <div class="trow total" style="margin-top:16px"><span data-i18n="total2">الإجمالي</span><span id="coTotal">$0.00</span></div>
+      <button class="cta" style="margin-top:10px" type="submit" data-i18n="payBtn">ادفع تجريبيًا 🧪</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const BUNDLES=[
+ {id:0,qty:1,price:39.99,was:49.99,ar:{t:"قطعة واحدة",d:"للعربية أو المكتب"},en:{t:"Single",d:"For car or desk"}},
+ {id:1,qty:2,price:69.99,was:79.98,pop:true,ar:{t:"باقة القطعتين",d:"واحدة للعربية وواحدة للمكتب"},en:{t:"Duo Bundle",d:"One for the car, one for the desk"}},
+ {id:2,qty:3,price:89.99,was:119.97,ar:{t:"باقة الـ3 قطع",d:"ليك ولأصحابك — أكبر توفير"},en:{t:"Trio Bundle",d:"For you and friends — biggest saving"}}
+];
+const I18N={
+ar:{announce:"🚚 شحن سريع + <b>خصم الباقات لحد 25%</b> — عرض تجريبي للتجربة فقط",tagline:"TURBO AIR DUSTER",nav1:"المميزات",nav2:"شوفه بيشتغل",nav3:"المواصفات",nav4:"الأسئلة",cart:"السلة",
+badge:"💨 فئة 130,000 RPM — قوة تيربو في إيدك",h1:'تراب سنة كاملة…<br>بيطير في <span class="hl">10 ثواني</span>',
+sub:"منفاخ هواء تيربو محمول قابل للشحن بيطلّع التراب المحبوس من فتحات تكييف العربية، وبين زراير الكيبورد، ومن كل مكان المكنسة ما بتوصلهوش. بدون علب هوا بتخلص وتترمي.",
+rating:"4.8 — آراء تجريبية للعرض",atc:"أضف للسلة 🛒",atc2:"أضف للسلة 🛒",t1:"🔋 شحن USB-C",t2:"↩️ استرجاع سهل*",t3:"💵 دفع عند الاستلام في مصر*",
+chip1:"محرك تيربو",chip2:"3 سرعات + LED<small>للأماكن الضيقة والضلمة</small>",
+beneH:"ليه الناس بتبدّل علبة الهواء بيه؟",beneLead:"علبة الهواء المضغوط بتخلص في أسابيع وتترمي. ده بيتشحن وبيعيش معاك — وقوته ثابتة من أول نفخة لآخر نفخة.",
+b1t:"قوة تيربو حقيقية",b1p:"محرك فئة 130,000 RPM بيطيّر التراب المحبوس من أضيق الأماكن.",b2t:"بيتشحن USB-C",b2p:"بطارية قابلة للشحن — مفيش علب بتخلص ولا مصاريف متكررة.",
+b3t:"صغير وخفيف",b3p:"بيعيش في درج العربية أو على المكتب، جاهز في أي لحظة.",b4t:"إضاءة LED + فوهات",b4p:"فوهة ضيقة وواسعة وفرشاة وإضاءة للأماكن الضلمة.",
+demoH:"شوف التراب وهو بيطير 👀",demoLead:"الإثبات قبل الكلام: نفخة واحدة على أكتر مكانين بيجمعوا تراب في حياتك.",
+d1t:"🚗 فتحات تكييف العربية",d1p:"التراب اللي عمره ما طلع بالمسح… بيطلع بنفخة واحدة قدام عينك.",d2t:"⌨️ تحت زراير الكيبورد",d2p:"كيبوردك شكله نضيف؟ استنى تشوف اللي مستخبي تحته.",
+specH:"المواصفات المستهدفة",s1:"RPM سرعة المحرك (فئة)",s2:"سرعات تشغيل",s3:"شحن سريع",s4:"فوهات + فرشاة",s5:"إضاءة مدمجة",s6v:"جيب",s6:"حجم محمول خفيف",
+specNote:"* مواصفات مستهدفة لفئة المنتج — تُؤكَّد بالقياس من عيّنة فعلية قبل أي بيع حقيقي.",
+revH:"آراء العملاء",revTag:"⚠️ آراء تجريبية للعرض — ليست آراء عملاء حقيقيين",
+r1:"«فتحات التكييف طلع منها تراب ما كنتش متخيله. العربية بقت ريحتها أنضف.»",r1w:"عميل تجريبي 1",r1s:"زاوية العربية — للعرض فقط",
+r2:"«نفخة واحدة على الكيبورد وطلع اللي تحت الزراير كله. ممتع بشكل غريب.»",r2w:"عميل تجريبي 2",r2s:"زاوية المكتب — للعرض فقط",
+r3:"«كنت بشتري علب هوا كل شهر. ده اتشحن وخلاص، مصروف واتقفل.»",r3w:"عميل تجريبي 3",r3s:"زاوية التوفير — للعرض فقط",
+faqH:"أسئلة شائعة",q1:"بيشتغل على إيه بالظبط؟",a1:"فتحات تكييف وتابلوه العربية، الكيبورد، مراوح اللابتوب والكمبيوتر، السماعات، وأي مكان ضيق بيجمع تراب والمكنسة ما بتوصلهوش.",
+q2:"بيتشحن إزاي وبيقعد قد إيه؟",a2:"شحن USB-C وبطارية قابلة للشحن. مدة التشغيل الدقيقة تُؤكَّد من قياس العيّنة قبل البيع الفعلي.",
+q3:"هو أقوى من علبة الهواء المضغوط؟",a3:"علبة الهواء ضغطها بيضعف وبتخلص. المنفاخ قوته ثابتة وبيتشحن، فتكلفته على المدى الطويل أقل بكتير.",
+q4:"في دفع عند الاستلام في مصر؟",a4:"في خطة الإطلاق: نعم، بسعر اختبار تقديري 1,499 جنيه للقطعة. الصفحة الحالية نموذج تجريبي والدفع فيها تجريبي فقط.",
+q5:"إيه اللي بييجي في العلبة؟",a5:"الجهاز + فوهة ضيقة + فوهة واسعة + فرشاة + كابل USB-C + دليل استخدام.",
+finalH:"التراب مش هيطلع لوحده 💨",finalP:"قطعة للعربية وقطعة للمكتب — باقة القطعتين هي الاختيار الأذكى والأوفر.",finalCta:"اطلب باقة القطعتين — $69.99",
+foot1:"صفحة تجريبية ضمن تجربة بحث منتج فائز — ليست متجرًا حقيقيًا، ولا يتم أي خصم أو شحن.",foot2:"* الشحن والاسترجاع والدفع عند الاستلام بنود خطة إطلاق، تُفعَّل فقط عند قرار بيع فعلي.",
+yourCart:"سلتك 🛒",ship:"الشحن",shipFree:"مجاني (تجريبي)",total:"الإجمالي",total2:"الإجمالي",checkout:"إتمام الطلب",
+coH:"إتمام الطلب",mock:"🧪 دفع تجريبي — لا يتم خصم أي مبلغ",fName:"الاسم الكامل",fPhone:"رقم الموبايل",fAddr:"العنوان",fCard:"رقم البطاقة (تجريبي)",payBtn:"ادفع تجريبيًا 🧪",
+pop:"الأكثر مبيعًا",perUnit:"للقطعة",save:"وفّر",empty:"سلتك فاضية لسه 🛒",successT:"تم استلام طلبك التجريبي! 🎉",successP:"ده تأكيد تجريبي فقط — لم يتم خصم أي مبلغ ولن يتم شحن أي منتج.",close:"إغلاق"},
+en:{announce:"🚚 Fast shipping + <b>bundle savings up to 25%</b> — demo offer for this experiment",tagline:"TURBO AIR DUSTER",nav1:"Benefits",nav2:"See it work",nav3:"Specs",nav4:"FAQ",cart:"Cart",
+badge:"💨 130,000 RPM class — turbo power in your hand",h1:'A year of dust…<br>gone in <span class="hl">10 seconds</span>',
+sub:"A rechargeable portable turbo air duster that blasts trapped dust out of car AC vents, between keyboard keys, and everywhere a vacuum can't reach. No more disposable air cans.",
+rating:"4.8 — demo reviews for display",atc:"Add to Cart 🛒",atc2:"Add to Cart 🛒",t1:"🔋 USB-C charging",t2:"↩️ Easy returns*",t3:"💵 COD in Egypt*",
+chip1:"Turbo motor",chip2:"3 speeds + LED<small>for tight, dark spots</small>",
+beneH:"Why people ditch air cans for it",beneLead:"A compressed-air can dies in weeks and gets tossed. This recharges and stays — with constant power from first blast to last.",
+b1t:"Real turbo power",b1p:"130,000 RPM-class motor blasts trapped dust from the tightest spots.",b2t:"USB-C rechargeable",b2p:"No cans running out, no repeat spending.",
+b3t:"Small & light",b3p:"Lives in your glovebox or on your desk, ready anytime.",b4t:"LED + nozzles",b4p:"Narrow & wide nozzles, brush, and light for dark corners.",
+demoH:"Watch the dust fly 👀",demoLead:"Proof before words: one blast on the two dustiest places in your life.",
+d1t:"🚗 Car AC vents",d1p:"Dust that wiping never reached… out in one blast, right before your eyes.",d2t:"⌨️ Under keyboard keys",d2p:"Your keyboard looks clean? Wait until you see what's hiding under it.",
+specH:"Target specifications",s1:"RPM motor speed (class)",s2:"speed settings",s3:"fast charging",s4:"nozzles + brush",s5:"built-in light",s6v:"Pocket",s6:"portable lightweight size",
+specNote:"* Target specs for this product class — to be confirmed by measuring a real sample before any actual sale.",
+revH:"Customer reviews",revTag:"⚠️ Demo reviews for display — not real customer reviews",
+r1:"\"The AC vents blew out dust I never imagined. The car even smells cleaner.\"",r1w:"Demo customer 1",r1s:"Car angle — display only",
+r2:"\"One blast on the keyboard and everything under the keys came out. Weirdly satisfying.\"",r2w:"Demo customer 2",r2s:"Desk angle — display only",
+r3:"\"I used to buy air cans monthly. This just recharges — expense closed.\"",r3w:"Demo customer 3",r3s:"Savings angle — display only",
+faqH:"Frequently asked questions",q1:"What exactly does it clean?",a1:"Car AC vents and dashboard, keyboards, laptop/PC fans, headphones, and any tight dust-trapping spot a vacuum can't reach.",
+q2:"How does it charge, and how long does it run?",a2:"USB-C charging with a rechargeable battery. Exact runtime to be confirmed from sample measurement before real sales.",
+q3:"Is it stronger than a compressed-air can?",a3:"A can weakens and runs out. The blower keeps constant power and recharges, so long-term cost is far lower.",
+q4:"Is cash on delivery available in Egypt?",a4:"In the launch plan: yes, at an estimated test price of 1,499 EGP per unit. This page is a demo and checkout here is mock only.",
+q5:"What's in the box?",a5:"The device + narrow nozzle + wide nozzle + brush + USB-C cable + user guide.",
+finalH:"That dust won't leave by itself 💨",finalP:"One for the car, one for the desk — the Duo bundle is the smartest, best-value pick.",finalCta:"Get the Duo Bundle — $69.99",
+foot1:"Demo page from a winning-product research experiment — not a real store; nothing is charged or shipped.",foot2:"* Shipping, returns and COD are launch-plan items, activated only upon a real selling decision.",
+yourCart:"Your Cart 🛒",ship:"Shipping",shipFree:"Free (demo)",total:"Total",total2:"Total",checkout:"Checkout",
+coH:"Checkout",mock:"🧪 Mock checkout — no amount will be charged",fName:"Full name",fPhone:"Mobile number",fAddr:"Address",fCard:"Card number (demo)",payBtn:"Pay (mock) 🧪",
+pop:"Best seller",perUnit:"per unit",save:"Save",empty:"Your cart is empty 🛒",successT:"Demo order received! 🎉",successP:"This is a mock confirmation only — nothing was charged and nothing will ship.",close:"Close"}
+};
+let lang="ar", sel=1, cart={}; // cart: bundleId -> count
+const $=id=>document.getElementById(id);
+const money=n=>"$"+n.toFixed(2);
+
+function renderBundles(){
+  $("bundles").innerHTML=BUNDLES.map(b=>{
+    const L=b[lang], per=(b.price/b.qty).toFixed(2);
+    return `<button class="bundle ${b.id===sel?'sel':''}" onclick="selectBundle(${b.id})">
+      <span><span class="bt">${L.t}</span>${b.pop?`<span class="pop">${I18N[lang].pop}</span>`:""}
+      <span class="bd" style="display:block">${L.d}</span></span>
+      <span class="bp">${money(b.price)}<small>${money(+per)} ${I18N[lang].perUnit}</small></span></button>`;
+  }).join("");
+  const b=BUNDLES[sel];
+  $("heroPrice").textContent=money(b.price);
+  $("heroWas").textContent=money(b.was);
+  $("heroSave").textContent=I18N[lang].save+" "+Math.round((1-b.price/b.was)*100)+"%";
+  $("stickyPrice").textContent=money(b.price);
+  $("stickyName").textContent=b[lang].t;
+}
+function selectBundle(id){sel=id;renderBundles();}
+function cartTotal(){return Object.entries(cart).reduce((s,[id,c])=>s+BUNDLES[id].price*c,0);}
+function cartQty(){return Object.values(cart).reduce((s,c)=>s+c,0);}
+function renderCart(){
+  $("cartCount").textContent=cartQty();
+  const items=Object.entries(cart).filter(([,c])=>c>0);
+  $("ditems").innerHTML=items.length?items.map(([id,c])=>{
+    const b=BUNDLES[id];
+    return `<div class="ditem"><img src="assets/product-hero.webp" alt="">
+      <div><div class="dt">${b[lang].t}</div><div class="dp">${money(b.price)}</div></div>
+      <div class="qty"><button onclick="chgQty(${id},-1)">−</button><b>${c}</b><button onclick="chgQty(${id},1)">+</button></div></div>`;
+  }).join(""):`<div class="empty">${I18N[lang].empty}</div>`;
+  $("cartTotal").textContent=money(cartTotal());
+  $("coTotal").textContent=money(cartTotal());
+}
+function chgQty(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];renderCart();}
+function addToCart(){cart[sel]=(cart[sel]||0)+1;renderCart();openCart();}
+function openCart(){$("overlay").classList.add("open");$("drawer").classList.add("open");}
+function openCheckout(){
+  if(cartQty()===0){return;}
+  $("drawer").classList.remove("open");
+  $("overlay").classList.add("open");
+  $("checkoutModal").classList.add("open");
+  renderCart();
+}
+function closeAll(){
+  $("overlay").classList.remove("open");
+  $("drawer").classList.remove("open");
+  $("checkoutModal").classList.remove("open");
+}
+function submitOrder(e){
+  e.preventDefault();
+  $("checkoutCard").innerHTML=`<div class="success"><div class="big">✅</div>
+    <h3>${I18N[lang].successT}</h3><p style="color:var(--ink2);margin:10px 0 20px">${I18N[lang].successP}</p>
+    <button class="cta" onclick="location.reload()">${I18N[lang].close}</button></div>`;
+  return false;
+}
+function toggleLang(){
+  lang=lang==="ar"?"en":"ar";
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  $("langBtn").textContent=lang==="ar"?"EN":"عربي";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k=el.getAttribute("data-i18n");
+    if(I18N[lang][k]!==undefined)el.innerHTML=I18N[lang][k];
+  });
+  renderBundles();renderCart();
+}
+renderBundles();renderCart();
+if(location.hash==="#cart"){addToCart();}
+if(location.hash==="#en"){toggleLang();}
+</script>
+</body>
+</html>
